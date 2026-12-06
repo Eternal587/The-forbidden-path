@@ -32,10 +32,19 @@
   <br>
 
   <div class="center">
-    <h1 id="Countdown">99 Days, 12:12:12</h1>
+    <h1 id="Countdown">12:12:12:12</h1>
+    <h1 id="output"></h1>
   </div>
 </body>
 
  
 
 <script src="Scripts/2027.js" defer></script>
+<script src="Scripts/devtoolDetection.js" defer></script>
+
+<script>
+  // Devtools Detection
+  window.addEventListener('devtoolschange', function (e) {
+    location.replace("CHEATER.html")
+  });
+</script>
