@@ -7,5 +7,5 @@ audio.play().catch(() => {
   
   document.addEventListener("click", function() {
         audio.play();
-    }, { once: true });
+  }, { once: true });
 })

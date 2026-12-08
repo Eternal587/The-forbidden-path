@@ -1,12 +1,31 @@
 // Time Function
 const countdownDateMs = Date.UTC(2027, 0, 1, 5, 0, 0, 0) // Midnight, January First, EST
 const timeLabel = document.getElementById("Countdown")
+const fade = document.getElementById("fade")
+
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+
+async function fadeOut() {
+  setTimeout(() => {
+  fade.style.backgroundColor = 'rgba(255, 255, 255, 1)';
+  }, 50);
+
+  var audio = new Audio('Audio/exit.mp3');
+  audio.play()
+
+  await sleep(5000)
+
+  location.href = "SUBJECT.html"
+}
 
 function getTime() {
   const diffMs = countdownDateMs - Date.now()
   if (diffMs <= 0) {
     // Transition To Room
-
+    fadeOut()
   }
 
   const TSeconds = Math.floor(diffMs / 1000);
@@ -25,12 +44,12 @@ setInterval(getTime, 1000)
 var audio = new Audio('Audio/ANOTHER HIM.mp3');
 audio.loop = true;
 audio.play().catch(() => {
-alert("Please enable the ability to autoplay audio! Otherwise you have to click once on every page!")
+  alert("Please enable the ability to autoplay audio! Otherwise you have to click once on every page!")
 
-audio.play();
+  fadeAudio(audio, 30, 3000, 1)
+  audio.volume = 0
 
-
-document.addEventListener("click", function() {
-      audio.play();
+  document.addEventListener("click", function() {
+        audio.play()
   }, { once: true });
 })
