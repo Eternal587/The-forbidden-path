@@ -18,7 +18,7 @@ async function fadeOut() {
 
   await sleep(5000)
 
-  location.href = "SUBJECT.html"
+  location.href = "SUBJECT"
 }
 
 function getTime() {

@@ -354,6 +354,10 @@ async function saveChoices(playerName, soulTrait, feelingChoice) {
     
     let feelingChoice = await waitForFeelingSelection();
 
+    if (feelingChoice == "Tired") {
+        location.href = "Uhphpehu wkh Sdvw"
+    }
+
     if (responsesData.Feelings[feelingChoice] == null) {
         await setText("Then we shall proceed", 16);
         await waitTillKeyPress(" ")
