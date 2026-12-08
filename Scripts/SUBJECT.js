@@ -3,6 +3,7 @@ const questionText = document.getElementById("question")
 const questionClass = document.querySelector(".question")
 const questionDiv = document.getElementById("questionDiv")
 const namesBox = document.getElementById("namesBox")
+const soulsBox = document.getElementById("soulsBox")
 
 function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
@@ -109,7 +110,7 @@ async function waitTillKeyPress(targetKey) {
 const namesList = ["DMR", "VibingCat", "Snipe", "Azure", "YoshiBoii", "Redscar", "Eamogo", "FenncalKit", "Cheese", "Hoshi", 
                     "InspiredSource", "Frisk", "Shadic", "Future", "Knuckles", "B4cksl4sh_", "Cos", "Dash Collector", "IdioticBrainiac",
                     "Striker", "Rewrite", "Kel"]
-
+const soulTraits = ["Determination", "Justice", "Kindness", "Patience", "Integrity", "Preseverance", "Bravery"]
 
 namesList.forEach(name => {
     const button = document.createElement("button")
@@ -128,6 +129,7 @@ for (let i = 0; i < names.length; i++) {
     });
 }
 
+
 function waitForNameSelection() {
     return new Promise((resolve) => {
         const buttons = document.querySelectorAll(".name");
@@ -139,6 +141,22 @@ function waitForNameSelection() {
                 namesBox.style.opacity = "0";
 
                 resolve(selectedName);
+            }, { once: true }); 
+        });
+    });
+}
+
+function waitForSoulSelection() {
+    return new Promise((resolve) => {
+        const buttons = document.querySelectorAll(".soul");
+
+        buttons.forEach(button => {
+            button.addEventListener("click", (event) => {
+                let selectedSoul = event.target.textContent;
+                
+                soulsBox.style.opacity = "0";
+
+                resolve(selectedSoul);
             }, { once: true }); 
         });
     });
@@ -205,6 +223,29 @@ async function loadResponses() {
         await waitTillKeyPress(" ")
     }
 
+    await setText("Now in order for our plans to proceed I must know some information.", 16);
+    await waitTillKeyPress(" ")
 
+    await setText("Please answer honestly.", 16);
+    await waitTillKeyPress(" ")
+
+    setTimeout(() => {
+        questionDiv.style.top = "5%";
+    }, 50);
+    setTimeout(() => {
+        namesBox.style.opacity = "1";
+    }, 50);
+
+    await setText("What is the content of your soul?", 16);
+
+    let soulTrait = await waitForSoulSelection();
+
+    if (responsesData.Souls[soulTrait][playerName] == null) {
+        await setText("Then we shall proceed", 16);
+        await waitTillKeyPress(" ")
+    } else {
+        await setText(responsesData.Souls[soulTrait][playerName], 16);
+        await waitTillKeyPress(" ")
+    }
     
 })();
