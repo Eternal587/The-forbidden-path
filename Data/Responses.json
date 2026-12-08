@@ -192,5 +192,12 @@
             "Rewrite": "I wouldn't say so, but we shall continue anyway.", 
             "Kel": "I wouldn't say so, but we shall continue anyway."
         }
+    },
+    "Feelings": {
+        "Pessimistic": "Me too...", 
+        "Tired": "Do not give in to the pressure...", 
+        "Excited": "I'm glad to see someone can see these times as bright", 
+        "Determined": "As ever...", 
+        "At Peace": "Then life shall be bliss for you..."
     }
 }

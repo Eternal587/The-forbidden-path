@@ -4,6 +4,7 @@ const questionClass = document.querySelector(".question")
 const questionDiv = document.getElementById("questionDiv")
 const namesBox = document.getElementById("namesBox")
 const soulsBox = document.getElementById("soulsBox")
+const feelingsBox = document.getElementById("feelingsBox")
 
 function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
@@ -111,6 +112,7 @@ const namesList = ["DMR", "VibingCat", "Snipe", "Azure", "YoshiBoii", "Redscar",
                     "InspiredSource", "Frisk", "Shadic", "Future", "Knuckles", "B4cksl4sh_", "Cos", "Dash Collector", "IdioticBrainiac",
                     "Striker", "Rewrite", "Kel"]
 const soulTraits = ["Determination", "Justice", "Kindness", "Patience", "Integrity", "Preseverance", "Bravery"]
+const feelingsList =["Pessimistic", "Tired", "Excited", "Determined", "At Peace"]
 
 namesList.forEach(name => {
     const button = document.createElement("button")
@@ -129,6 +131,41 @@ for (let i = 0; i < names.length; i++) {
     });
 }
 
+soulTraits.forEach(name => {
+    const button = document.createElement("button")
+    button.textContent = name
+    button.className = "soul"
+    soulsBox.appendChild(button)
+})
+
+const souls = document.querySelectorAll(".soul")
+
+for (let i = 0; i < souls.length; i++) {
+    souls[i].addEventListener("mouseenter", function() {
+        if (soulsBox.style.opacity == 1) {
+            let enterSound = new Audio("Audio/click.wav");
+            enterSound.play().catch(e => console.log("Audio play blocked"));    
+        }
+    });
+}
+
+feelingsList.forEach(name => {
+    const button = document.createElement("button")
+    button.textContent = name
+    button.className = "feeling"
+    feelingsBox.appendChild(button)
+})
+
+const feelings = document.querySelectorAll(".feeling")
+
+for (let i = 0; i < feelingsList.length; i++) {
+    feelings[i].addEventListener("mouseenter", function() {
+        if (feelingsBox.style.opacity == 1) {
+            let enterSound = new Audio("Audio/click.wav");
+            enterSound.play().catch(e => console.log("Audio play blocked"));    
+        }
+    });
+}
 
 function waitForNameSelection() {
     return new Promise((resolve) => {
@@ -162,6 +199,22 @@ function waitForSoulSelection() {
     });
 }
 
+function waitForFeelingSelection() {
+    return new Promise((resolve) => {
+        const buttons = document.querySelectorAll(".feeling");
+
+        buttons.forEach(button => {
+            button.addEventListener("click", (event) => {
+                let selectedFeeling = event.target.textContent;
+                
+                feelingsBox.style.opacity = "0";
+
+                resolve(selectedFeeling);
+            }, { once: true }); 
+        });
+    });
+}
+
 let responsesData = {};
 
 async function loadResponses() {
@@ -176,6 +229,36 @@ async function loadResponses() {
 
     } catch {
         console.log("Fail loading responses: ", error)
+    }
+}
+
+const VERCEL_API_URL = "https://the-forbidden-path.vercel.app/api/save-choice";
+
+async function saveChoices(playerName, soulTrait, feelingChoice) {
+    const choiceData = {
+        playerName: playerName,
+        soulTrait: soulTrait,
+        feeling: feelingChoice,
+        savedAt: new Date().toISOString()
+    };
+
+    try {
+        const response = await fetch(VERCEL_API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(choiceData)
+        });
+
+        if (!response.ok) {
+            throw new Error(`Save failed with status ${response.status}`);
+        }
+
+        const result = await response.json();
+        console.log("Saved blob:", result);
+    } catch (error) {
+        console.error("Error saving choices:", error);
     }
 }
 
@@ -202,6 +285,9 @@ async function loadResponses() {
     setTimeout(() => {
         namesBox.style.opacity = "1";
     }, 50);
+    setTimeout(() => {
+        namesBox.style.zIndex = "999";
+    }, 50);
 
 
     setText("First I must know your name...", 10);
@@ -213,6 +299,9 @@ async function loadResponses() {
     }, 50);
     setTimeout(() => {
         namesBox.style.opacity = "0";
+    }, 50);
+    setTimeout(() => {
+        namesBox.style.zIndex = "0";
     }, 50);
 
     if (responsesData.Names[playerName] == null) {
@@ -233,7 +322,10 @@ async function loadResponses() {
         questionDiv.style.top = "5%";
     }, 50);
     setTimeout(() => {
-        namesBox.style.opacity = "1";
+        soulsBox.style.opacity = "1";
+    }, 50);
+    setTimeout(() => {
+        soulsBox.style.zIndex = "999";
     }, 50);
 
     await setText("What is the content of your soul?", 16);
@@ -247,5 +339,56 @@ async function loadResponses() {
         await setText(responsesData.Souls[soulTrait][playerName], 16);
         await waitTillKeyPress(" ")
     }
+
+    setTimeout(() => {
+        soulsBox.style.zIndex = "0";
+    }, 50);
+    setTimeout(() => {
+        feelingsBox.style.zIndex = "999";
+    }, 50);
+    setTimeout(() => {
+        feelingsBox.style.opacity = "1";
+    }, 50);
+
+    await setText("How do you feel about the future?", 16);
     
+    let feelingChoice = await waitForFeelingSelection();
+
+    if (responsesData.Feelings[feelingChoice] == null) {
+        await setText("Then we shall proceed", 16);
+        await waitTillKeyPress(" ")
+    } else {
+        await setText(responsesData.Feelings[feelingChoice], 16);
+        await waitTillKeyPress(" ")
+    }
+
+    setTimeout(() => {
+        feelingsBox.style.zIndex = "0";
+    }, 50);
+    setTimeout(() => {
+        questionDiv.style.top = "50%";
+    }, 50);
+
+    saveChoices(playerName, soulTrait, feelingChoice);
+
+    await setText("Thank you, this will be very helpful", 16);
+    await waitTillKeyPress(" ")
+
+    await setText("I will warn you the road ahead is difficult", 16);
+    await waitTillKeyPress(" ")
+
+    await setText("He will strike soon, this is our safe haven", 16);
+    await waitTillKeyPress(" ")
+
+    await setText("Trust me and all will be alright", 16);
+    await waitTillKeyPress(" ")
+
+    await setText("Now let us depart, but do not fret I will be back soon", 16);
+    await waitTillKeyPress(" ")
+
+    await setText("Your responses may save us yet...", 16);
+    await waitTillKeyPress(" ")
+
+    // End
+    fadeOut()
 })();
