@@ -21,8 +21,7 @@ async function fadeOut() {
 
   await sleep(5000)
 
-  // Page Not Ready Yet
-  location.href = ""
+  location.href = "Archive_2027_2_25/index" // Website Archive
 }
 
 async function fadeAudio(audioObject, steps, timeMS, dir) {
@@ -355,6 +354,7 @@ async function saveChoices(playerName, soulTrait, feelingChoice) {
     let feelingChoice = await waitForFeelingSelection();
 
     if (feelingChoice == "Tired") {
+        // Silly lil haha lmao
         location.href = "Uhphpehu wkh Sdvw"
     }
 
@@ -391,7 +391,6 @@ async function saveChoices(playerName, soulTrait, feelingChoice) {
     await waitTillKeyPress(" ")
 
     await setText("Your responses may save us yet...", 16);
-    await waitTillKeyPress(" ")
 
     // End
     fadeOut()
