@@ -2,6 +2,11 @@
 <Title>The Last Act - Offical</Title>
 
 <style>
+  @font-face {
+    font-family: pixel-operator;
+    src: url(Fonts/pixel_operator/PixelOperator-Bold.ttf);
+  }
+
   .body {
     background-color: black;
     background-size: cover;
@@ -46,9 +51,75 @@
     top: 0;
     left: 0;
   }
+
+  .news {
+    margin: 0;
+    position: absolute;
+    top: 100%;
+    text-align: center;
+    left: 50%;
+    transform: translate(-50%, calc(-20%));
+    height: 75%;
+    width: 50%;
+    font-family: pixel-operator;
+    font-size: 3cqw;
+  }
+
+  .menubar {
+    width: 100%;
+    height: 5%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    font-family: pixel-operator;
+
+    z-index: 999;
+    font-size: 1.8cqw;
+    color: white;
+  }
+
+  .right {
+    position: absolute;
+    right: 5px;
+    height: 2cqw;
+    background-color: transparent;
+    outline: none;
+    border: transparent;
+  }
+
+  .left {
+    color: #ffffff; 
+    text-decoration: none;
+    margin-left: 5px
+  }
+
+  .console {
+    z-index: 999;
+    background-color: black;
+    color: green;
+    font-family: pixel-operator;
+    opacity: 0;
+    font-size: 2cqw;
+    height: 60%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: scroll;
+    transition: opacity 0.4s ease-out;
+  }
 </style>
 
   <body class="body">
+
+  <div class="menubar">
+    <a href="" class="left">Home</a>
+    <a href="wiki.html" class="left">Wiki</a>
+    <button class="right" style="right: 2.5cqw;" onclick="location.href = 'https://discord.gg/TheLastAct'"><img style="height: 2cqw;" src="Images/discord.webp"></img></button>
+    <button class="right" onclick="location.href = 'https://www.roblox.com/games/728043432145543/The-Last-Act'"><img style="height: 2cqw;" src="Images/roblox.png"></img></button>
+  </div>
+
   <div class="center">
     
   </div>
@@ -57,7 +128,18 @@
 
   </div>
 
+  <div class="console" id="console">
+
+  </div>
+
   <div class="banner" id="banner"></div>
+  <div class="news">
+    <h1>NEWS</h1> <br>
+    1/23/28 - Chapter 2 in the works! <br>
+    12/25/27 - Chapter 1.5 Released <br>
+    11/2/27 - Bug fixes... <br>
+    10/31/27 - Game Release
+  </div>
 </body>
 
  
