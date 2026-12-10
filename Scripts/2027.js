@@ -7,7 +7,6 @@ function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-
 async function fadeOut() {
   setTimeout(() => {
   fade.style.backgroundColor = 'rgba(255, 255, 255, 1)';

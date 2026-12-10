@@ -97,10 +97,10 @@
   .console {
     z-index: 999;
     background-color: black;
-    color: green;
+    color: rgb(255, 255, 255);
     font-family: pixel-operator;
     opacity: 0;
-    font-size: 2cqw;
+    font-size: 1.3cqw;
     height: 60%;
     width: 100%;
     position: absolute;
@@ -108,6 +108,11 @@
     left: 0;
     overflow: scroll;
     transition: opacity 0.4s ease-out;
+  }
+
+  .folder {
+    color: rgb(0, 0, 255);
+    font-family: pixel-operator;
   }
 </style>
 
@@ -129,7 +134,7 @@
   </div>
 
   <div class="console" id="console">
-
+    <div id="submitstring" class="consoletext"></div>
   </div>
 
   <div class="banner" id="banner"></div>

@@ -1,0 +1,73 @@
+{
+    "TMP": {
+        "type": "unaccessible"
+    },
+    "RUN": {
+        "type": "unaccessible"
+    },
+    "ETC": {
+        "type": "unaccessible"
+    },
+    "DEV": {
+        "type": "unaccessible"
+    },
+    "SYS": {
+        "type": "unaccessible"
+    },
+    "PROC": {
+        "type": "unaccessible"
+    },
+    "VAR": {
+        "type": "unaccessible"
+    },
+    "USR": {
+        "type": "unaccessible"
+    },
+    "OPT": {
+        "type": "unaccessible"
+    },
+    "MNT": {
+        "type": "folder",
+        "contents": {
+
+        }
+    },
+    "MEDIA": {
+        "type": "unaccessible"
+    },
+    "HOME": {
+        "type": "folder",
+        "contents": {
+            "VIBINGCAT": {
+                "type": "pswd_vc",
+                "contents": {
+                    
+                }
+            },
+            "PAST": {
+                "type": "folder",
+                "contents": {
+                    
+                }
+            },
+            "AZURE": {
+                "type": "folder",
+                "contents": {
+                    
+                }
+            },
+            "ELIAMOGO": {
+                "type": "folder",
+                "contents": {
+                    
+                }
+            }
+        }
+    },
+    "SRV": {
+        "type": "unaccessible"
+    },
+    "BOOT": {
+        "type": "unaccessible"
+    }
+}
