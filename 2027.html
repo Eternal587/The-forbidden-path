@@ -7,12 +7,20 @@
     src: url(Fonts/pixel_operator/PixelOperator-Bold.ttf);
   }
   .body {
-    background-image: url("Images/dayofreckoning.gif");
     background-size: cover;
     color: white;
     font-family: pixel-operator;
     font-size: 1.1cqw;
   }
+  
+  .backgroundVideo {
+    position: fixed;
+    inset: 0;
+    object-fit: cover;
+    z-index: -1;
+    pointer-events: none;
+    max-width: 100%;
+}
 
   .buttonsDiv {
     justify-self: center;
@@ -53,6 +61,10 @@
   <div class="center">
     <h1 id="Countdown">12:12:12:12</h1>
   </div>
+
+  <video class="backgroundVideo" autoplay loop muted playsinline>
+    <source src="Images/thedayofreckoning.mp4" type="video/mp4">
+  </video>
 
   <div class="fade" id="fade">
 
