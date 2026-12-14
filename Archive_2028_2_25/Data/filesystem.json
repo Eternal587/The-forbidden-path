@@ -39,21 +39,49 @@
         "type": "folder",
         "contents": {
             "VIBINGCAT": {
-                "type": "pswd_vc",
+                "type": "pswd",
+                "pswd": "THEENDOFTHESTORY",
                 "contents": {
-                    
+                    "DOCUMENTS": {
+                        "type": "folder",
+                        "contents": {
+                            "AUDIO_2_15_28": {
+                                "type": "file",
+                                "link": "FS/VibingCat/audio_2_15_28.mp3"
+                            },
+                            "MEETING_NOTES_2_20_28": {
+                                "type": "file",
+                                "link": "FS/VibingCat/meeting_notes_2_20_28.txt"
+                            }
+                        }
+                    },
+                    "DOWNLOADS": {
+                        "type": "folder",
+                        "contents": {
+                        }
+                    },
+                    "GITHUB": {
+                        "type": "unaccessible"
+                    }
                 }
             },
             "PAST": {
                 "type": "folder",
                 "contents": {
-                    
+                    "DIARY": {
+                        "type": "file",
+                        "link": "FS/Past/diary"
+                    }
                 }
             },
             "AZURE": {
-                "type": "folder",
+                "type": "pswd",
+                "pswd": "Jv Exfi Jxov",
                 "contents": {
-                    
+                    "AUDIO_2_2_28": {
+                        "type": "file",
+                        "link": "FS/Azure/audio_2_2_28.mp3"
+                    }
                 }
             },
             "ELIAMOGO": {

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<Title>The Last Act - Wiki</Title>
+
+<style>
+  @font-face {
+    font-family: pixel-operator;
+    src: url(Fonts/pixel_operator/PixelOperator-Bold.ttf);
+  }
+
+  .body {
+    background-color: black;
+    background-size: cover;
+    color: white;
+  }
+
+  .buttonsDiv {
+    justify-self: center;
+    justify-content: center;
+    position: fixed;
+  }
+
+  .buttons {
+    justify-self: center;
+    outline-width: 0px;
+    outline-color: black;
+  }
+  .center {
+    margin: 0;
+    position: absolute;
+    top: 0%;
+    left: 50%;
+    transform: translate(-50%, calc(-20%));
+  }
+
+  .fade {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0);
+    transition: background-color 5s ease;
+  }
+
+  .banner {
+    background-image: url(Images/banner.png);
+    width: 100%;
+    background-size: cover;
+    aspect-ratio: 1920 / 1080; 
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .news {
+    margin: 0;
+    position: absolute;
+    top: 100%;
+    text-align: center;
+    left: 50%;
+    transform: translate(-50%, calc(-20%));
+    height: 75%;
+    width: 50%;
+    font-family: pixel-operator;
+    font-size: 3cqw;
+  }
+
+  .menubar {
+    width: 100%;
+    height: 5%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    font-family: pixel-operator;
+
+    z-index: 999;
+    font-size: 1.8cqw;
+    color: white;
+  }
+
+  .right {
+    position: absolute;
+    right: 5px;
+    height: 2cqw;
+    background-color: transparent;
+    outline: none;
+    border: transparent;
+  }
+
+  .left {
+    color: #ffffff; 
+    text-decoration: none;
+    margin-left: 5px;
+  }
+
+  .console {
+    z-index: -1;
+    background-color: black;
+    color: rgb(255, 255, 255);
+    font-family: pixel-operator;
+    opacity: 0;
+    font-size: 1.3cqw;
+    height: 60%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: scroll;
+    transition: opacity 0.4s ease-out;
+  }
+
+  .folder {
+    color: rgb(0, 0, 255);
+    font-family: pixel-operator;
+  }
+  .unaccessible {
+    color: rgb(255, 0, 0);
+    font-family: pixel-operator;
+  }
+  .pswd {
+    color: rgb(255, 242, 0);
+    font-family: pixel-operator;
+  }
+</style>
+
+  <body class="body">
+
+  <div class="menubar">
+    <a href="index.html" class="left">Home</a>
+    <a href="wiki.html" class="left">Wiki</a>
+    <button class="right" style="right: 2.5cqw;" onclick="location.href = 'https://discord.gg/TheLastAct'"><img style="height: 2cqw;" src="Images/discord.webp"></img></button>
+    <button class="right" onclick="location.href = 'https://www.roblox.com/games/728043432145543/The-Last-Act'"><img style="height: 2cqw;" src="Images/roblox.png"></img></button>
+  </div>
+
+  <div class="center">
+    
+  </div>
+
+  <div class="fade" id="fade">
+
+  </div>
+</body>
+
+ 
+
+<script src="Scripts/wiki.js" defer></script>
+
+<!--
+<script src="Scripts/devtoolDetection.js" defer></script>
+<script>
+  // Devtools Detection
+  window.addEventListener('devtoolschange', function (e) {
+    location.replace("CHEATER.html")
+  });
+</script>
+-->

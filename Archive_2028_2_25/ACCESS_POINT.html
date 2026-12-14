@@ -1,7 +1,12 @@
 <!DOCTYPE html>
-<Title>SSH - Proxmox Server, US-EAST</Title>
+<Title>ACCESS POINT</Title>
 
 <style>
+  @font-face {
+    font-family: pixel-operator;
+    src: url(Fonts/pixel_operator/PixelOperator-Bold.ttf);
+  }
+
   .body {
     background-color: black;
     background-size: cover;
@@ -22,10 +27,23 @@
   }
   .center {
     margin: 0;
+    display: flex;
     position: absolute;
-    top: 0%;
+    top: 50%;
     left: 50%;
-    transform: translate(-50%, calc(-20%));
+    transform: translate(-50%, calc(-45%));
+    align-items: flex-start;
+  }
+
+  .center.up {
+    margin: 0;
+    display: flex;
+    position: absolute;
+    top: 20%;
+    font-family: pixel-operator;
+    left: 50%;
+    transform: translate(-50%, calc(-45%));
+    align-items: flex-start;
   }
 
   .fade {
@@ -37,6 +55,33 @@
     background-color: rgba(255, 255, 255, 0);
     transition: background-color 5s ease;
   }
+
+  .lock {
+    transition: all 0.5s;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: transparent;
+    outline: none;
+    border: transparent;
+  }
+
+  .lockitem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .locklabel {
+    font-size: 4cqw;
+    font-family: pixel-operator;
+  }
+  
+  .lockimg {
+    width: 100%
+  }
+  .code {
+    padding: 5px;
+  }
 </style>
 
   <body class="body">
@@ -46,6 +91,29 @@
 
   <div class="fade" id="fade">
 
+  </div>
+  <div class="center up">
+    <h1>Please enter the codes to proceed</h1>
+  </div>
+  <div class="center">
+    <br>
+    <div class="lockitem">
+      <span class="locklabel">Lock 1</span>
+      <button class="lock"><img id="lock1" class="lockimg" src="Images/locked.png"></button>
+      <span><input id="code1" class="code"></span>
+    </div>
+
+    <div class="lockitem">
+      <span class="locklabel">Lock 2</span>
+      <button class="lock"><img id="lock2" class="lockimg" src="Images/locked.png"></button>
+      <span><input id="code2" class="code"></span>
+    </div>
+
+    <div class="lockitem">
+      <span class="locklabel">Lock 3</span>
+      <button class="lock"><img id="lock3" class="lockimg" src="Images/locked.png"></button>
+      <span><input id="code3" class="code"></span>
+    </div>
   </div>
 </body>
 
