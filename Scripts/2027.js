@@ -20,6 +20,10 @@ async function fadeOut() {
   location.href = "SUBJECT"
 }
 
+function pad2(num) {
+  return String(Math.max(0, num)).padStart(2, "0");
+}
+
 function getTime() {
   const diffMs = countdownDateMs - Date.now()
   if (diffMs <= 0) {
@@ -33,7 +37,7 @@ function getTime() {
   const minutes = Math.floor((TSeconds % 3600) / 60);
   const seconds = TSeconds % 60
 
-  timeLabel.innerHTML = days + ":" + hours + ":" + minutes + ":" + seconds
+  timeLabel.innerHTML = `${pad2(days)}:${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`;
 }
 
 getTime()
