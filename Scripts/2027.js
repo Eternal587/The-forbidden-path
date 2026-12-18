@@ -17,7 +17,7 @@ async function fadeOut() {
 
   await sleep(5000)
 
-  location.href = "SUBJECT"
+  location.href = "" // No Cheating
 }
 
 function pad2(num) {
